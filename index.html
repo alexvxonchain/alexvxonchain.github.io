@@ -232,8 +232,9 @@
   .vid{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.02);display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
   .vid:hover{border-color:rgba(255,255,255,.22);transform:translateY(-4px)}
   .vid .th{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
-  .vid .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .vid:hover .th img{transform:scale(1.04)}
+  .vid .th img,.vid .th video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .vid:hover .th img,.vid:hover .th video{transform:scale(1.04)}
+  .vid .th:has(video) .play{opacity:.85}
   .vid .th .play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:15px}
   .vid .th .len{position:absolute;right:12px;bottom:14px;font-family:"JetBrains Mono";font-size:11px;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
   .vid .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
@@ -503,10 +504,10 @@ const REF = "https://creatorinseconds.com/?utm_source=twitter&utm_medium=alexyz&
 
 /* ===== Video posts (own motion graphics) - add new ones to the top ===== */
 const VIDEOS = [
-  { url: 'https://x.com/AlexyzOne/status/2124203661534388247', title: 'GTA 6 is two days old and GitHub already has clippers for it', thumb: 'img/v-tools-clipwall.jpg', len: '0:29', views: '2.9K' },
-  { url: 'https://x.com/AlexyzOne/status/2123138146074521919', title: 'Agents got their own browser this week, ten AI tools', thumb: 'img/v-tools-crate.jpg', len: '0:36', views: '2.8K' },
-  { url: 'https://x.com/AlexyzOne/status/2122786985291256109', title: 'Stocks, gold, oil and crypto in one app', thumb: 'img/v-canborsa.jpg', len: '0:23', views: '2.4K' },
-  { url: 'https://x.com/AlexyzOne/status/2124969356333625468', title: 'Your AI agents just got their own group chat', thumb: 'img/v-vercel-board.jpg', len: '0:22', views: '2.1K' },
+  { url: 'https://x.com/AlexyzOne/status/2124203661534388247', title: 'GTA 6 is two days old and GitHub already has clippers for it', thumb: 'img/v-tools-clipwall.jpg', vid: 'vid/v-clipwall.mp4', len: '0:29', views: '2.9K' },
+  { url: 'https://x.com/AlexyzOne/status/2123138146074521919', title: 'Agents got their own browser this week, ten AI tools', thumb: 'img/v-tools-crate.jpg', vid: 'vid/v-crate.mp4', len: '0:36', views: '2.8K' },
+  { url: 'https://x.com/AlexyzOne/status/2122786985291256109', title: 'Stocks, gold, oil and crypto in one app', thumb: 'img/v-canborsa.jpg', vid: 'vid/v-canborsa.mp4', len: '0:23', views: '2.4K' },
+  { url: 'https://x.com/AlexyzOne/status/2124969356333625468', title: 'Your AI agents just got their own group chat', thumb: 'img/v-vercel-board.jpg', vid: 'vid/v-vercel.mp4', len: '0:22', views: '2.1K' },
 ];
 
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -554,9 +555,22 @@ let pi = 0, ci = 0, del = false;
 // Video work
 document.getElementById('vidsGrid').innerHTML = VIDEOS.map(v => `
   <a class="vid reveal" href="${v.url}" target="_blank" rel="noopener">
-    <div class="th"><img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶</span><span class="len">${v.len}</span></div>
+    <div class="th">${v.vid ? `<video src="${v.vid}" poster="${v.thumb}" muted loop playsinline preload="metadata"></video>` : `<img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()">`}<span class="play">▶</span><span class="len">${v.len}</span></div>
     <div class="b"><h4>${v.title}</h4><div class="m"><span>${v.views} views</span><b>Watch on X ↗</b></div></div>
   </a>`).join('');
+
+// Card videos play on their own while visible (muted, looped)
+(() => {
+  const vids = [...document.querySelectorAll('#vidsGrid video')];
+  const check = () => vids.forEach(v => {
+    const r = v.getBoundingClientRect(), on = r.bottom > 0 && r.top < innerHeight && r.width > 0;
+    if (on && v.paused) v.play().catch(() => {}); else if (!on && !v.paused) v.pause();
+  });
+  vids.forEach(v => { v.muted = true; v.addEventListener('loadeddata', check); });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  check();
+})();
 
 // Posts
 const grid = document.getElementById('postsGrid');
