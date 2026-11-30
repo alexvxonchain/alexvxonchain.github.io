@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALEXYZ - Onchain</title>
-<meta name="description" content="ALEXYZ - onchain trader, NFT degen, builder. Prism ambassador.">
-<meta property="og:title" content="ALEXYZ - Onchain">
-<meta property="og:description" content="Onchain trader · AI agents · NFT · Prism ambassador">
+<title>ALEXYZ - AI & DeFi creator</title>
+<meta name="description" content="ALEXYZ (@AlexyzOne) - AI & DeFi creator, vibecoder. Creator in Seconds ambassador. 7.6K on X, TwitterScore 61.2.">
+<meta property="og:title" content="ALEXYZ - AI & DeFi creator">
+<meta property="og:description" content="AI tools · agents · DeFi · Creator in Seconds ambassador">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alexyz.xyz/">
 <meta property="og:image" content="https://alexyz.xyz/og.png">
@@ -14,8 +14,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@AlexyzOne">
-<meta name="twitter:title" content="ALEXYZ - Onchain">
-<meta name="twitter:description" content="Onchain trader · AI agents · NFT · Prism ambassador">
+<meta name="twitter:title" content="ALEXYZ - AI & DeFi creator">
+<meta name="twitter:description" content="AI tools · agents · DeFi · Creator in Seconds ambassador">
 <meta name="twitter:image" content="https://alexyz.xyz/og.png">
 <meta name="theme-color" content="#06060a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -64,7 +64,7 @@
   nav a.l:hover{color:var(--text);background:rgba(255,255,255,.06)}
   nav a.cta{font-size:13px;font-weight:600;background:var(--acc);color:#000;padding:9px 16px;border-radius:999px}
   @media(max-width:640px){nav{gap:2px}nav .logo{padding:8px 8px 8px 10px;font-size:13px}nav a.l{padding:8px 7px;font-size:12px}nav a.cta{padding:8px 12px;font-size:12px}}
-  @media(max-width:350px){nav a.l[href="#posts"]{display:none}}
+  @media(max-width:420px){nav a.l[href="#links"]{display:none}}@media(max-width:350px){nav a.l[href="#work"]{display:none}}
   section,header{scroll-margin-top:90px}
 
   /* HERO */
@@ -204,6 +204,55 @@
   .art .foot b{color:var(--acc);font-weight:400}
   .art.is-prism{border-color:rgba(182,255,59,.35);box-shadow:0 0 0 1px rgba(182,255,59,.1),0 20px 60px -20px rgba(182,255,59,.25)}
 
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:34px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px;min-width:0;transition:border-color .2s,transform .2s}
+  a.stat:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+  .stat .k{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .stat .v{font-family:Unbounded;font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1}
+  .stat .v small{font-family:"JetBrains Mono";font-size:12px;font-weight:600;color:var(--acc);margin-left:6px;letter-spacing:0}
+  .stat .d{font-size:12px;color:var(--muted)}
+  .stats-note{font-family:"JetBrains Mono";font-size:11px;color:#55556a;margin-top:10px}
+
+  /* CAMPAIGNS */
+  .camps{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+  .camp{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-family:Unbounded;font-weight:600;font-size:15px;transition:border-color .2s}
+  .camp:hover{border-color:rgba(255,255,255,.25)}
+  .camp em{font-style:normal;font-family:"JetBrains Mono";font-size:11px;color:var(--muted);font-weight:400}
+  .camp.now{border-color:rgba(182,255,59,.5);background:rgba(182,255,59,.07)}
+  .camp.now em{color:var(--acc)}
+
+  /* VIDEO WORK */
+  .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+  @media(max-width:1060px){.vids{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.vids{grid-template-columns:1fr}}
+  .vid{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.02);display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+  .vid:hover{border-color:rgba(255,255,255,.22);transform:translateY(-4px)}
+  .vid .th{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
+  .vid .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .vid:hover .th img{transform:scale(1.04)}
+  .vid .th .play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:15px}
+  .vid .th .len{position:absolute;right:12px;bottom:14px;font-family:"JetBrains Mono";font-size:11px;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+  .vid .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+  .vid h4{font-family:Unbounded;font-weight:600;font-size:15px;line-height:1.3}
+  .vid .m{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:12px;color:var(--muted)}
+  .vid .m b{color:var(--acc);font-weight:400}
+
+  /* FOR PROJECTS */
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+  @media(max-width:1000px){.svc{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.svc{grid-template-columns:1fr}}
+  .svc div{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+  .svc .n{font-family:"JetBrains Mono";font-size:12px;color:var(--acc)}
+  .svc h4{font-family:Unbounded;font-weight:600;font-size:18px;margin:14px 0 10px;line-height:1.25}
+  .svc p{color:var(--muted);font-size:14px;line-height:1.6}
+  .also{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.02)}
+  .also b{font-family:Unbounded;font-weight:600}
+  .also span{color:var(--muted);font-size:14px}
+
   /* CONTACT */
   .contact{text-align:center;padding:140px 0}
   .contact h2{font-size:clamp(48px,11vw,150px);line-height:.9}
@@ -242,9 +291,10 @@
 
 <nav>
   <a href="#top" class="logo">ALEX<b>YZ</b></a>
-  <a class="l" href="#prism">Prism</a>
+  <a class="l" href="#stats">Stats</a>
+  <a class="l" href="#ambassador">Ambassador</a>
+  <a class="l" href="#work">Work</a>
   <a class="l" href="#links">Links</a>
-  <a class="l" href="#posts">Posts</a>
   <a class="cta" href="https://t.me/alexvx" target="_blank" rel="noopener">Contact</a>
 </nav>
 
@@ -254,66 +304,108 @@
     <span class="row"><span>ALEX<span class="grad">YZ.</span></span></span>
   </h1>
   <div class="hero-sub">
-    <p class="lead"><strong>Onchain trader, NFT degen & builder.</strong> Finding alpha before the timeline does. Currently <span class="typed" id="typed"></span></p>
+    <p class="lead"><strong>AI & DeFi creator, vibecoder.</strong> I test new AI tools before the timeline does and turn them into posts people save. Currently <span class="typed" id="typed"></span></p>
     <div class="btns">
       <a class="btn primary" href="https://x.com/AlexyzOne" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         Follow on X
       </a>
-      <a class="btn ghost" href="#prism">Prism beta →</a>
+      <a class="btn ghost" href="#ambassador">Creator in Seconds →</a>
     </div>
   </div>
   <div class="profile">
     <div class="avatar"><img src="img/avatar.jpg" alt="ALEXYZ" onerror="this.outerHTML='<div class=ph>A</div>'"></div>
-    <div><div class="h">@AlexyzOne</div><div class="s">Prism Ambassador</div></div>
+    <div><div class="h">@AlexyzOne</div><div class="s">Creator in Seconds Ambassador</div></div>
   </div>
+  <div class="stats" id="stats">
+    <a class="stat" href="https://x.com/AlexyzOne" target="_blank" rel="noopener"><span class="k">X followers</span><span class="v">7.6K</span><span class="d">since Aug 2022</span></a>
+    <div class="stat"><span class="k">TwitterScore</span><span class="v">61.2<small>TOP 3%</small></span><span class="d">#14,471 of 515K crypto accounts</span></div>
+    <div class="stat"><span class="k">Moni</span><span class="v">1.5K</span><span class="d">Moni score</span></div>
+    <div class="stat"><span class="k">Sorsa</span><span class="v">1025</span><span class="d">Influencer tier</span></div>
+    <div class="stat"><span class="k">Wallchain</span><span class="v">153</span><span class="d">score</span></div>
+  </div>
+  <div class="stats-note">// updated Nov 2026</div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <main>
-  <section id="prism" class="wrap">
+  <section id="ambassador" class="wrap">
     <div class="kicker reveal">// Ambassador</div>
-    <h2 class="reveal">Build with <span class="grad">Prism</span><br><span class="m">- early access.</span></h2>
+    <h2 class="reveal">Build an <span class="grad">AI creator</span><br><span class="m">in seconds.</span></h2>
     <div class="prism reveal">
       <div class="prism-in">
         <div>
-          <span class="tag">BETA · REFERRAL</span>
-          <h3>Prism<br>Builder</h3>
-          <p>Create content for your AI creator: photos and video from Nano Banana Pro, Kling, Sora 2 and Seedance in one place. I'm an official Prism ambassador - join through my link and start free.</p>
+          <span class="tag">AMBASSADOR · REFERRAL</span>
+          <h3>Creator<br>in Seconds</h3>
+          <p>Describe your idea, choose your creator's look, build their personality and generate content, all in one guided flow. Fitness, fashion, travel or lifestyle, pick a niche and explore ways to monetise it. I'm an official ambassador, start through my link.</p>
           <div class="btns">
-            <a class="btn primary" href="https://prism-builder.com/?utm_source=ambassadors&utm_medium=prism-x&utm_campaign=alexyz" target="_blank" rel="noopener">Join the beta →</a>
-            <a class="btn ghost" href="https://x.com/AlexyzOne/status/2082805017614897258" target="_blank" rel="noopener">Read my Prism guide</a>
+            <a class="btn primary" href="https://creatorinseconds.com/?utm_source=twitter&amp;utm_medium=alexyz&amp;utm_campaign=cis" target="_blank" rel="noopener">Start building →</a>
+            <a class="btn ghost" href="https://x.com/AlexyzOne/status/2127042872402714983" target="_blank" rel="noopener">See my post</a>
           </div>
         </div>
         <div class="code">
-          <span class="c">// access.config</span><br>
+          <span class="c">// creator.config</span><br>
           <span class="k">const</span> ambassador = <span class="s">"alexyz"</span>;<br>
-          <span class="k">const</span> status &nbsp;&nbsp;&nbsp;&nbsp;= <span class="s">"beta"</span>;<br>
-          <span class="k">const</span> campaign &nbsp;&nbsp;= <span class="s">"alexyz"</span>;<br>
-          <span class="k">await</span> prism.join(ambassador);
+          <span class="k">const</span> idea &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <span class="s">"your niche"</span>;<br>
+          <span class="k">const</span> steps &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= [<span class="s">"build"</span>, <span class="s">"create"</span>, <span class="s">"monetise"</span>];<br>
+          <span class="k">await</span> cis.start(ambassador);
           <div class="ref" id="copyRef" title="Copy referral link">
-            <span>prism-builder.com · alexyz</span><span>⧉ copy</span>
+            <span>creatorinseconds.com · alexyz</span><span>⧉ copy</span>
           </div>
         </div>
         <ol class="steps">
           <li>
             <span class="n">1</span>
             <b>Open my link</b>
-            <span>Tap <a href="https://prism-builder.com/?utm_source=ambassadors&utm_medium=prism-x&utm_campaign=alexyz" target="_blank" rel="noopener">Join the beta</a> - the referral is applied automatically.</span>
+            <span>Tap <a href="https://creatorinseconds.com/?utm_source=twitter&amp;utm_medium=alexyz&amp;utm_campaign=cis" target="_blank" rel="noopener">Start building</a> - the referral is applied automatically.</span>
           </li>
           <li>
             <span class="n">2</span>
-            <b>Start free</b>
-            <span>Sign up and get 100 credits to try it. No card required.</span>
+            <b>Describe your idea</b>
+            <span>Pick a niche, choose your creator's appearance and shape their personality.</span>
           </li>
           <li>
             <span class="n">3</span>
-            <b>Create your AI creator</b>
-            <span>Pick a character and generate photos and video with the top models.</span>
+            <b>Create & monetise</b>
+            <span>Generate content for your creator and explore monetisation opportunities.</span>
           </li>
         </ol>
       </div>
+    </div>
+    <div class="also reveal">
+      <div><b>Also: Prism ambassador</b><br><span>Photos and video for your AI creator from the top models in one place.</span></div>
+      <a class="btn ghost" href="https://prism-builder.com/?utm_source=ambassadors&amp;utm_medium=prism-x&amp;utm_campaign=alexyz" target="_blank" rel="noopener">Try Prism →</a>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="kicker reveal">// Work</div>
+    <h2 class="reveal">Every post gets<br><span class="m">its own video.</span></h2>
+    <p class="reveal" style="color:var(--muted);max-width:620px;margin-top:20px;font-size:17px;line-height:1.6">Motion graphics built from scratch for each post, with a new look and a new track every time. Facts checked on GitHub and official pages before anything goes out.</p>
+    <div class="vids" id="vidsGrid"></div>
+    <div class="kicker reveal" style="margin-top:70px">// Campaigns</div>
+    <h3 class="reveal" style="font-family:Unbounded;font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em">Worked with</h3>
+    <div class="camps reveal">
+      <a class="camp now" href="https://creatorinseconds.com/?utm_source=twitter&amp;utm_medium=alexyz&amp;utm_campaign=cis" target="_blank" rel="noopener">Creator in Seconds <em>now</em></a>
+      <a class="camp" href="https://x.com/AlexyzOne/status/2124891179510546455" target="_blank" rel="noopener">Prism <em>ambassador</em></a>
+      <a class="camp" href="https://x.com/AlexyzOne/status/2122786985291256109" target="_blank" rel="noopener">Canborsa <em>campaign</em></a>
+      <a class="camp" href="https://x.com/AlexyzOne/status/2123519564134924580" target="_blank" rel="noopener">Outcome <em>campaign</em></a>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="kicker reveal">// For projects</div>
+    <h2 class="reveal">What I make<br><span class="m">for your launch.</span></h2>
+    <div class="svc">
+      <div class="reveal"><span class="n">01</span><h4>Custom video posts</h4><p>A motion-graphics video built for your product, original visuals and music synced to the cuts. No templates, no repeats.</p></div>
+      <div class="reveal"><span class="n">02</span><h4>Tool lists & breakdowns</h4><p>Your product inside a researched list or a deep dive, with real numbers and facts checked at the source.</p></div>
+      <div class="reveal"><span class="n">03</span><h4>Campaign QRTs & activations</h4><p>Quote posts and activations written in my own voice from your brief, not copy-paste ad text.</p></div>
+      <div class="reveal"><span class="n">04</span><h4>Articles & threads</h4><p>Long-form X articles that explain how your product works and why it matters to builders and creators.</p></div>
+    </div>
+    <div class="btns reveal" style="margin-top:28px">
+      <a class="btn primary" href="https://t.me/alexvx" target="_blank" rel="noopener">Pitch me on Telegram</a>
+      <a class="btn ghost" href="https://x.com/AlexyzOne" target="_blank" rel="noopener">DM on X</a>
     </div>
   </section>
 
@@ -326,7 +418,7 @@
         <span class="arr">↗</span>
         <div>
           <div class="big">Alpha lives<br>on <em>X</em>.</div>
-          <div class="handle" style="margin-top:14px">@AlexyzOne - calls, threads, NFT plays</div>
+          <div class="handle" style="margin-top:14px">@AlexyzOne - AI tools, agents, DeFi</div>
           <span class="pill">MAIN CHANNEL</span>
         </div>
       </a>
@@ -407,14 +499,22 @@ const ARTICLES = [
   },
 ];
 
-const REF = "https://prism-builder.com/?utm_source=ambassadors&utm_medium=prism-x&utm_campaign=alexyz";
+const REF = "https://creatorinseconds.com/?utm_source=twitter&utm_medium=alexyz&utm_campaign=cis";
+
+/* ===== Video posts (own motion graphics) - add new ones to the top ===== */
+const VIDEOS = [
+  { url: 'https://x.com/AlexyzOne/status/2124203661534388247', title: 'GTA 6 is two days old and GitHub already has clippers for it', thumb: 'img/v-tools-clipwall.jpg', len: '0:29', views: '2.9K' },
+  { url: 'https://x.com/AlexyzOne/status/2123138146074521919', title: 'Agents got their own browser this week, ten AI tools', thumb: 'img/v-tools-crate.jpg', len: '0:36', views: '2.8K' },
+  { url: 'https://x.com/AlexyzOne/status/2122786985291256109', title: 'Stocks, gold, oil and crypto in one app', thumb: 'img/v-canborsa.jpg', len: '0:23', views: '2.4K' },
+  { url: 'https://x.com/AlexyzOne/status/2124969356333625468', title: 'Your AI agents just got their own group chat', thumb: 'img/v-vercel-board.jpg', len: '0:22', views: '2.1K' },
+];
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // Marquee
 // Marquee with live prices (CoinGecko), refreshed every minute
 const COINS = [['bitcoin','BTC'], ['ethereum','ETH'], ['solana','SOL']];
-const words = ['ONCHAIN','NFT','AI AGENTS','PRISM AMBASSADOR','TRADING','BUILDER','WAGMI'];
+const words = ['AI AGENTS','DEFI','CREATOR IN SECONDS','VIBECODING','AI TOOLS','ONCHAIN','WAGMI'];
 const coinHtml = ([id, sym]) => `<span class="tk" data-coin="${id}">${sym} <em>…</em> <b></b></span>`;
 const items = words.flatMap((w, i) => i < COINS.length ? [coinHtml(COINS[i]), w] : [w])
   .map(x => x.startsWith('<') ? x : `<span>${x} <i>✦</i></span>`);
@@ -438,7 +538,7 @@ async function loadPrices(){
 loadPrices(); setInterval(loadPrices, 60000);
 
 // Typed text
-const phrases = ['trading onchain.', 'building with Prism.', 'writing about AI agents.', 'hunting NFT alpha.', 'shipping on GitHub.'];
+const phrases = ['testing new AI tools.', 'building AI creators.', 'writing about AI agents.', 'trading DeFi onchain.', 'vibecoding on GitHub.'];
 const typed = document.getElementById('typed');
 let pi = 0, ci = 0, del = false;
 (function tick(){
@@ -450,6 +550,13 @@ let pi = 0, ci = 0, del = false;
   else { del = false; pi = (pi + 1) % phrases.length; }
   setTimeout(tick, del ? 35 : 70);
 })();
+
+// Video work
+document.getElementById('vidsGrid').innerHTML = VIDEOS.map(v => `
+  <a class="vid reveal" href="${v.url}" target="_blank" rel="noopener">
+    <div class="th"><img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶</span><span class="len">${v.len}</span></div>
+    <div class="b"><h4>${v.title}</h4><div class="m"><span>${v.views} views</span><b>Watch on X ↗</b></div></div>
+  </a>`).join('');
 
 // Posts
 const grid = document.getElementById('postsGrid');
@@ -486,7 +593,7 @@ const toast = document.getElementById('toast');
 function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
 document.getElementById('copyRef').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(REF); showToast('Referral link copied'); }
-  catch { showToast('Use the Join the beta button'); }
+  catch { showToast('Use the Start building button'); }
 });
 document.getElementById('discordCard').addEventListener('click', async e => {
   e.preventDefault();
@@ -541,14 +648,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 // Click tracking (GoatCounter events): "<where it leads> (<where on the page>)"
-const DEST = [['prism-builder.com','prism-join'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
+const DEST = [['creatorinseconds.com','cis-join'],['prism-builder.com','prism-join'],['2127042872402714983','cis-post'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
 document.addEventListener('click', e => {
   const el = e.target.closest('a, #copyRef');
   if (!el || !window.goatcounter || !window.goatcounter.count) return;
   let name;
-  if (el.id === 'copyRef') name = 'prism-copy-ref';
+  if (el.id === 'copyRef') name = 'cis-copy-ref';
   else if (el.id === 'discordCard') name = 'discord-copy';
   else if (el.closest('.art')) name = 'article: ' + el.querySelector('h4').textContent;
+  else if (el.closest('.vid')) name = 'video: ' + el.querySelector('h4').textContent;
   else {
     const href = el.getAttribute('href') || '';
     if (href.startsWith('#')) return;
