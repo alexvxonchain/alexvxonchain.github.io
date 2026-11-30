@@ -224,6 +224,17 @@
   .camp em{font-style:normal;font-family:"JetBrains Mono";font-size:11px;color:var(--muted);font-weight:400}
   .camp.now{border-color:rgba(182,255,59,.5);background:rgba(182,255,59,.07)}
   .camp.now em{color:var(--acc)}
+  .camps-count{font-family:"JetBrains Mono";font-size:13px;color:var(--muted);margin-top:14px}
+  .camps-count b{color:var(--acc);font-weight:400}
+  .brands{position:relative;margin-top:22px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .brow{display:flex;gap:10px;width:max-content;animation:brands 70s linear infinite}
+  .brow.r{animation-direction:reverse;animation-duration:80s}
+  .brands:hover .brow{animation-play-state:paused}
+  .brow a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-family:Unbounded;font-weight:600;font-size:13px;color:var(--text);white-space:nowrap;transition:border-color .2s,background .2s}
+  .brow a:hover{border-color:rgba(182,255,59,.5);background:rgba(182,255,59,.06)}
+  .brow a em{font-style:normal;font-family:"JetBrains Mono";font-weight:400;font-size:11px;color:var(--muted)}
+  @keyframes brands{to{transform:translateX(-50%)}}
 
   /* VIDEO WORK */
   .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
@@ -393,6 +404,8 @@
       <a class="camp" href="https://x.com/AlexyzOne/status/2122786985291256109" target="_blank" rel="noopener">Canborsa <em>campaign</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2123519564134924580" target="_blank" rel="noopener">Outcome <em>campaign</em></a>
     </div>
+    <div class="camps-count reveal"><b>35+</b> projects on X: launches, activations, boosts and calls</div>
+    <div class="brands reveal" id="brands"></div>
   </section>
 
   <section id="projects" class="wrap">
@@ -558,6 +571,25 @@ document.getElementById('vidsGrid').innerHTML = VIDEOS.map(v => `
     <div class="th">${v.vid ? `<video src="${v.vid}" poster="${v.thumb}" muted loop playsinline preload="metadata"></video>` : `<img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()">`}<span class="play">▶</span><span class="len">${v.len}</span></div>
     <div class="b"><h4>${v.title}</h4><div class="m"><span>${v.views} views</span><b>Watch on X ↗</b></div></div>
   </a>`).join('');
+
+// Worked-with list: everyone else Alex posted for (X handles)
+const BRANDS = [
+  ['Agnes AI','agnesai_sapiens'],['EarnOS','earnos_io'],['Creatify','Creatify_AI'],['Sedona','SedonaFi'],
+  ['Canopy','CNPYNetwork'],['Dapital','trydapital'],['POV Market','POVMarket'],['Stonks','stonksappio'],
+  ['HeyAura','heyaura'],['Magic Markets','magicmarkets'],['World Liberty Financial','worldlibertyfi'],['GRVT','grvt_io'],
+  ['DoubleZero','doublezero'],['Vellum','vellum_ai'],['Workmate','workmate'],['Vibestarter','vibestarterxyz'],
+  ['MMIX','MMIX_io'],['FX100','FX100Perp'],['Glider','glider__'],['Gray Goo','GrayGooEx'],
+  ['Saphyre','Saphyre_xyz'],['vAPI','vAPI_Network'],['XRPL Lending','XRPLLendingNet'],['OHM Vault','OHMVault'],
+  ['Basalt','basalt_vault'],['Feed The Fire','FeedTheFireRH'],['4 The Kingdom','4thekingdom_xyz'],['Fungo','FungoLabs'],
+  ['KOTH','KOTHook'],['Robinzi','RobinziGame'],['Chill House','ChillHouseSOL'],['Doppel Games','doppelgamesco'],
+  ['AttentionMine','attentionmine'],['Quant','tryquantio'],['Asteri','Asteri_eth'],
+];
+(() => {
+  const chip = ([n, h]) => `<a href="https://x.com/${h}" target="_blank" rel="noopener">${n} <em>@${h}</em></a>`;
+  const half = Math.ceil(BRANDS.length / 2);
+  const row = (list, cls) => `<div class="brow ${cls}">${[...list, ...list].map(chip).join('')}</div>`;
+  document.getElementById('brands').innerHTML = row(BRANDS.slice(0, half), '') + row(BRANDS.slice(half), 'r');
+})();
 
 // Card videos play on their own while visible (muted, looped)
 (() => {
