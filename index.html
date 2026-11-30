@@ -211,6 +211,8 @@
   @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
   .stat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px;min-width:0;transition:border-color .2s,transform .2s}
   a.stat:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+  a.stat .k::after{content:" ↗";color:var(--acc);opacity:.7;transition:opacity .2s}
+  a.stat:hover .k::after{opacity:1}
   .stat .k{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
   .stat .v{font-family:Unbounded;font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1}
   .stat .v small{font-family:"JetBrains Mono";font-size:12px;font-weight:600;color:var(--acc);margin-left:6px;letter-spacing:0}
@@ -331,7 +333,7 @@
   </div>
   <div class="stats" id="stats">
     <a class="stat" href="https://x.com/AlexyzOne" target="_blank" rel="noopener"><span class="k">X followers</span><span class="v">7.6K</span><span class="d">since Aug 2022</span></a>
-    <div class="stat"><span class="k">TwitterScore</span><span class="v">61.2<small>TOP 3%</small></span><span class="d">#14,471 of 515K crypto accounts</span></div>
+    <a class="stat" href="https://twitterscore.io/twitter/Alexvx_nft/" target="_blank" rel="noopener"><span class="k">TwitterScore</span><span class="v">61.2<small>TOP 3%</small></span><span class="d">#14,471 of 515K crypto accounts</span></a>
     <div class="stat"><span class="k">Moni</span><span class="v">1.5K</span><span class="d">Moni score</span></div>
     <div class="stat"><span class="k">Sorsa</span><span class="v">1025</span><span class="d">Influencer tier</span></div>
     <div class="stat"><span class="k">Wallchain</span><span class="v">153</span><span class="d">score</span></div>
