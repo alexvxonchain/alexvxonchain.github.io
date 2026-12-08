@@ -378,6 +378,19 @@
   .built .stampx{position:absolute;right:-18px;top:43%;transform:rotate(-14deg);font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;
     color:var(--acc-2);border:3px solid var(--acc-2);padding:6px 12px;border-radius:4px;background:rgba(14,13,11,.0);mix-blend-mode:normal}
   .built .stampx small{display:block;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
+
+  /* 3D tilt + glare on hover (desktop pointers only, set up in JS) */
+  .tilt{position:relative;transform-style:preserve-3d;will-change:transform;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+  .tilt.tilting{transition:transform .12s ease-out,border-color .3s,box-shadow .4s}
+  .tilt::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(215,255,63,.17),transparent 55%)}
+  .tilt.tilting::before{opacity:1}
+  .tilt.tilting:not(.stat):not(.rc){border-color:rgba(215,255,63,.55);
+    box-shadow:0 30px 60px -28px rgba(0,0,0,.85),0 0 0 1px rgba(215,255,63,.18),0 0 46px -14px rgba(215,255,63,.45)}
+  .stat.tilt::before,.rc.tilt::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),transparent 60%);mix-blend-mode:soft-light}
+  .rc.tilt.tilting{filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(215,255,63,.25))}
+  .camp.tilt.tilting,.brow a.tilt.tilting{border-color:var(--acc)}
   nav a{white-space:nowrap}
   nav a.l.hot{color:var(--acc)}
 
@@ -769,14 +782,25 @@ document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDel
 // Cursor glow + card spotlight / tilt
 const glow = document.getElementById('glow');
 addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
-document.querySelectorAll('.card').forEach(c => {
-  c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
-    c.style.transform = `perspective(900px) rotateX(${(y / r.height - .5) * -5}deg) rotateY(${(x / r.width - .5) * 5}deg)`;
-  });
-  c.addEventListener('pointerleave', () => c.style.transform = '');
-});
+// 3D tilt + glare for every card-like block (works for cards rendered later too)
+const TILT = '.card,.stat,.art,.vid,.svc>div,.steps li,.built .rc,.camp,.also';
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let cur = null;
+  const off = t => { t.classList.remove('tilting'); t.style.transform = ''; };
+  addEventListener('pointermove', e => {
+    const t = e.target.closest(TILT);
+    if (cur && cur !== t) off(cur);
+    cur = t;
+    if (!t) return;
+    const r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const k = t.matches('.built .rc') ? 12 : t.matches('.camp,.also') ? 4 : 8;
+    t.classList.add('tilt', 'tilting');
+    t.style.setProperty('--mx', x + 'px'); t.style.setProperty('--my', y + 'px');
+    t.style.transform = `perspective(1000px) rotateX(${(y / r.height - .5) * -k}deg) rotateY(${(x / r.width - .5) * k}deg) translateY(-4px) scale(1.015)`;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) off(cur); cur = null; });
+  addEventListener('blur', () => { if (cur) off(cur); cur = null; });
+}
 
 // Background: drifting node network
 const cv = document.getElementById('bg'), ctx = cv.getContext('2d');
