@@ -394,6 +394,17 @@
   .lf p b{color:var(--text);font-weight:500}
   .lf ul{list-style:none;display:grid;gap:8px;margin:0 0 30px;font-size:13px;color:var(--text)}
   .lf li::before{content:"→ ";color:var(--acc)}
+  .lf-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.lf-paths{grid-template-columns:1fr}}
+  .lf-path{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:4px;border:1.5px solid var(--text);background:transparent;transition:background .2s,color .2s,transform .2s}
+  .lf-path:hover{background:var(--text);color:#0e0d0b;transform:translateY(-2px)}
+  .lf-path.brand{background:var(--acc);border-color:var(--acc);color:#0e0d0b;box-shadow:4px 4px 0 var(--acc-2)}
+  .lf-path.brand:hover{box-shadow:6px 6px 0 var(--acc-2)}
+  .lf-path .who{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .lf-path b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .lf-path span:last-child{font-size:12.5px;line-height:1.5;opacity:.8}
+  .lf-x{display:inline-block;margin-top:16px;font:600 12px "IBM Plex Mono",monospace;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .lf-x:hover{color:var(--text)}
   .lfc{position:relative;display:block;transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
   .lf:hover .lfc{transform:rotate(0deg) translateY(-6px)}
   .lfc img{display:block;width:100%;height:auto;border-radius:4px}
@@ -482,13 +493,21 @@
           <li>real creators only, no bots and no bought accounts</li>
           <li>creator payouts in USDC on Base, each with a public transaction</li>
         </ul>
-        <div class="btns">
-          <a class="btn primary" href="https://loudfi.org/" target="_blank" rel="noopener">Visit loudfi.org →</a>
-          <a class="btn ghost" href="https://loudfi.org/brands#brief" target="_blank" rel="noopener">Send a brief</a>
-          <a class="btn ghost" href="https://x.com/loud_fi" target="_blank" rel="noopener">@loud_fi</a>
+        <div class="lf-paths">
+          <a class="lf-path brand" href="https://loudfi.org/brands?ref=alexvx" target="_blank" rel="noopener">
+            <span class="who">For brands</span>
+            <b>Launch a campaign →</b>
+            <span>Share the goal and the budget, get a plan with creators and prices in 24 hours.</span>
+          </a>
+          <a class="lf-path" href="https://loudfi.org/register?ref=alexvx" target="_blank" rel="noopener">
+            <span class="who">For creators</span>
+            <b>Apply as a creator →</b>
+            <span>Take paid campaigns from crypto projects, payouts in USDC on Base.</span>
+          </a>
         </div>
+        <a class="lf-x" href="https://x.com/loud_fi" target="_blank" rel="noopener">LoudFi on X: @loud_fi ↗</a>
       </div>
-      <a class="lfc" href="https://loudfi.org/" target="_blank" rel="noopener" aria-label="Open loudfi.org">
+      <a class="lfc" href="https://loudfi.org/brands?ref=alexvx" target="_blank" rel="noopener" aria-label="Open LoudFi for brands">
         <img src="img/loudfi-og.png" alt="LoudFi: crypto creator network, ten platforms, paid in crypto" loading="lazy" width="1200" height="630">
         <span class="stampx">CO-FOUNDER<small>LOUDFI.ORG</small></span>
       </a>
@@ -579,7 +598,7 @@
     <h3 class="reveal" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em">Worked with</h3>
     <div class="camps reveal">
       <a class="camp now" href="https://creatorinseconds.com/?utm_source=twitter&amp;utm_medium=alexyz&amp;utm_campaign=cis" target="_blank" rel="noopener">Creator in Seconds <em>now</em></a>
-      <a class="camp" href="https://loudfi.org/" target="_blank" rel="noopener">LoudFi <em>co-founder</em></a>
+      <a class="camp" href="https://loudfi.org/brands?ref=alexvx" target="_blank" rel="noopener">LoudFi <em>co-founder</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2124891179510546455" target="_blank" rel="noopener">Prism <em>ambassador</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2122786985291256109" target="_blank" rel="noopener">Canborsa <em>campaign</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2123519564134924580" target="_blank" rel="noopener">Outcome <em>campaign</em></a>
@@ -885,7 +904,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 // Click tracking (GoatCounter events): "<where it leads> (<where on the page>)"
-const DEST = [['loudfi.org/brands','loudfi-brief'],['loudfi.org','loudfi-site'],['loud_fi','loudfi-x'],['creatorinseconds.com','cis-join'],['prism-builder.com','prism-join'],['2127042872402714983','cis-post'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
+const DEST = [['loudfi.org/brands','loudfi-brand-ref'],['loudfi.org/register','loudfi-creator-ref'],['loudfi.org','loudfi-site'],['loud_fi','loudfi-x'],['creatorinseconds.com','cis-join'],['prism-builder.com','prism-join'],['2127042872402714983','cis-post'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
 document.addEventListener('click', e => {
   const el = e.target.closest('a, #copyRef');
   if (!el || !window.goatcounter || !window.goatcounter.count) return;
