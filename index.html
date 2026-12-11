@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALEXYZ - AI & DeFi creator</title>
-<meta name="description" content="ALEXYZ (@AlexyzOne) - AI & DeFi creator, vibecoder. Creator in Seconds ambassador. 7.6K on X, TwitterScore 61.2.">
+<meta name="description" content="ALEXYZ (@AlexyzOne) - AI & DeFi creator, vibecoder, co-founder of LoudFi. Creator in Seconds ambassador. 7.6K on X, TwitterScore 61.2.">
 <meta property="og:title" content="ALEXYZ - AI & DeFi creator">
-<meta property="og:description" content="AI tools · agents · DeFi · Creator in Seconds ambassador">
+<meta property="og:description" content="Co-founder of LoudFi · AI tools · agents · DeFi · Creator in Seconds ambassador">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alexyz.xyz/">
 <meta property="og:image" content="https://alexyz.xyz/og.png">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@AlexyzOne">
 <meta name="twitter:title" content="ALEXYZ - AI & DeFi creator">
-<meta name="twitter:description" content="AI tools · agents · DeFi · Creator in Seconds ambassador">
+<meta name="twitter:description" content="Co-founder of LoudFi · AI tools · agents · DeFi · Creator in Seconds ambassador">
 <meta name="twitter:image" content="https://alexyz.xyz/og.png">
 <meta name="theme-color" content="#0e0d0b">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -65,7 +65,7 @@
   nav a.l:hover{color:var(--text);background:rgba(255,255,255,.06)}
   nav a.cta{font-size:13px;font-weight:600;background:var(--acc);color:#000;padding:9px 16px;border-radius:999px}
   @media(max-width:640px){nav{gap:2px}nav .logo{padding:8px 8px 8px 10px;font-size:13px}nav a.l{padding:8px 7px;font-size:12px}nav a.cta{padding:8px 12px;font-size:12px}}
-  @media(max-width:480px){nav a.l[href="#links"],nav a.l[href="#stats"],nav a.l[href="#work"]{display:none}}@media(max-width:340px){nav a.l[href="#ambassador"]{display:none}}
+  @media(max-width:900px){nav a.l[href="#stats"]{display:none}}@media(max-width:560px){nav a.l[href="#links"],nav a.l[href="#work"]{display:none}}@media(max-width:440px){nav a.l[href="#loudfi"]{display:none}}@media(max-width:340px){nav a.l[href="#ambassador"]{display:none}}
   section,header{scroll-margin-top:90px}
 
   /* HERO */
@@ -379,6 +379,29 @@
     color:var(--acc-2);border:3px solid var(--acc-2);padding:6px 12px;border-radius:4px;background:rgba(14,13,11,.0);mix-blend-mode:normal}
   .built .stampx small{display:block;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
 
+  /* LOUDFI: co-founder */
+  .lf{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center;
+    border:1.5px solid var(--line);border-radius:6px;padding:clamp(26px,5vw,60px);position:relative;overflow:hidden;
+    background:radial-gradient(70% 90% at 100% 10%,rgba(255,90,31,.13),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(215,255,63,.08),transparent 60%),var(--bg-2)}
+  @media(max-width:860px){.lf{grid-template-columns:1fr}}
+  .lf>*{min-width:0}
+  .lf .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .lf .chips span{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:2px;border:1px dashed var(--line);color:var(--muted)}
+  .lf .chips span.hot{background:var(--acc-2);color:#0e0d0b;border:0}
+  .lf h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(44px,7vw,92px);letter-spacing:-.055em;line-height:.88}
+  .lf h3 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc-2);letter-spacing:-.02em}
+  .lf p{color:var(--muted);font-size:15px;line-height:1.7;margin:20px 0 26px;max-width:520px}
+  .lf p b{color:var(--text);font-weight:500}
+  .lf ul{list-style:none;display:grid;gap:8px;margin:0 0 30px;font-size:13px;color:var(--text)}
+  .lf li::before{content:"→ ";color:var(--acc)}
+  .lfc{position:relative;display:block;transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+  .lf:hover .lfc{transform:rotate(0deg) translateY(-6px)}
+  .lfc img{display:block;width:100%;height:auto;border-radius:4px}
+  .lfc .stampx{position:absolute;right:-10px;bottom:-14px;transform:rotate(-8deg);font:800 20px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;
+    color:var(--acc-2);border:3px solid var(--acc-2);padding:6px 12px;border-radius:4px;background:#0e0d0b}
+  .lfc .stampx small{display:block;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
+  @media(max-width:600px){.lfc .stampx{right:4px;font-size:16px}}
+
   /* 3D tilt + glare on hover (desktop pointers only, set up in JS) */
   .tilt{position:relative;transform-style:preserve-3d;will-change:transform;
     transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
@@ -386,10 +409,10 @@
   .tilt::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
     background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(215,255,63,.17),transparent 55%)}
   .tilt.tilting::before{opacity:1}
-  .tilt.tilting:not(.stat):not(.rc){border-color:rgba(215,255,63,.55);
+  .tilt.tilting:not(.stat):not(.rc):not(.lfc){border-color:rgba(215,255,63,.55);
     box-shadow:0 30px 60px -28px rgba(0,0,0,.85),0 0 0 1px rgba(215,255,63,.18),0 0 46px -14px rgba(215,255,63,.45)}
-  .stat.tilt::before,.rc.tilt::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),transparent 60%);mix-blend-mode:soft-light}
-  .rc.tilt.tilting{filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(215,255,63,.25))}
+  .stat.tilt::before,.rc.tilt::before,.lfc.tilt::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),transparent 60%);mix-blend-mode:soft-light}
+  .rc.tilt.tilting,.lfc.tilt.tilting{filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(215,255,63,.25))}
   .camp.tilt.tilting,.brow a.tilt.tilting{border-color:var(--acc)}
   nav a{white-space:nowrap}
   nav a.l.hot{color:var(--acc)}
@@ -405,6 +428,7 @@
 <nav>
   <a href="#top" class="logo">ALEX<b>YZ</b></a>
   <a class="l hot" href="#built">Called It</a>
+  <a class="l" href="#loudfi">LoudFi</a>
   <a class="l" href="#stats">Stats</a>
   <a class="l" href="#ambassador">Ambassador</a>
   <a class="l" href="#work">Work</a>
@@ -418,7 +442,7 @@
     <span class="row"><span>ALEX<span class="grad">YZ.</span></span></span>
   </h1>
   <div class="hero-sub">
-    <p class="lead"><strong>AI & DeFi creator, vibecoder.</strong> I test new AI tools before the timeline does and turn them into posts people save. Currently <span class="typed" id="typed"></span></p>
+    <p class="lead"><strong>AI & DeFi creator, vibecoder, co-founder of LoudFi.</strong> I test new AI tools before the timeline does and turn them into posts people save. Currently <span class="typed" id="typed"></span></p>
     <div class="btns">
       <a class="btn primary" href="https://x.com/AlexyzOne" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -429,7 +453,7 @@
   </div>
   <div class="profile">
     <div class="avatar"><img src="img/avatar.jpg" alt="ALEXYZ" onerror="this.outerHTML='<div class=ph>A</div>'"></div>
-    <div><div class="h">@AlexyzOne</div><div class="s">Creator in Seconds Ambassador</div></div>
+    <div><div class="h">@AlexyzOne</div><div class="s">Co-founder @LoudFi · Creator in Seconds Ambassador</div></div>
   </div>
   <div class="stats" id="stats">
     <a class="stat" href="https://x.com/AlexyzOne" target="_blank" rel="noopener"><span class="k">X followers</span><span class="v">7.6K</span><span class="d">since Aug 2022</span></a>
@@ -444,6 +468,33 @@
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <main>
+  <section id="loudfi" class="wrap">
+    <div class="kicker reveal">// Co-founder</div>
+    <h2 class="reveal">I co-founded<br><span class="m">a creator network.</span></h2>
+    <div class="lf reveal">
+      <div>
+        <div class="chips"><span class="hot">Co-founder</span><span>Agency</span><span>10 platforms</span><span>Paid in crypto</span></div>
+        <h3>Loud<em>Fi</em></h3>
+        <p><b>Creator, UGC and brand campaigns for crypto projects.</b> KOL waves on X, TikToks and Reels, Telegram AMAs, Twitch and Kick streams, Reddit and LinkedIn. Share the goal and the budget, LoudFi picks the creators and runs the campaign.</p>
+        <ul>
+          <li>a plan with creators and prices within 24 hours of the brief</li>
+          <li>you approve every creator before anything goes live</li>
+          <li>real creators only, no bots and no bought accounts</li>
+          <li>creator payouts in USDC on Base, each with a public transaction</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://loudfi.org/" target="_blank" rel="noopener">Visit loudfi.org →</a>
+          <a class="btn ghost" href="https://loudfi.org/brands#brief" target="_blank" rel="noopener">Send a brief</a>
+          <a class="btn ghost" href="https://x.com/loud_fi" target="_blank" rel="noopener">@loud_fi</a>
+        </div>
+      </div>
+      <a class="lfc" href="https://loudfi.org/" target="_blank" rel="noopener" aria-label="Open loudfi.org">
+        <img src="img/loudfi-og.png" alt="LoudFi: crypto creator network, ten platforms, paid in crypto" loading="lazy" width="1200" height="630">
+        <span class="stampx">CO-FOUNDER<small>LOUDFI.ORG</small></span>
+      </a>
+    </div>
+  </section>
+
   <section id="built" class="wrap">
     <div class="kicker reveal">// Built</div>
     <h2 class="reveal">Everyone called it.<br><span class="m">I built the receipts.</span></h2>
@@ -528,6 +579,7 @@
     <h3 class="reveal" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em">Worked with</h3>
     <div class="camps reveal">
       <a class="camp now" href="https://creatorinseconds.com/?utm_source=twitter&amp;utm_medium=alexyz&amp;utm_campaign=cis" target="_blank" rel="noopener">Creator in Seconds <em>now</em></a>
+      <a class="camp" href="https://loudfi.org/" target="_blank" rel="noopener">LoudFi <em>co-founder</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2124891179510546455" target="_blank" rel="noopener">Prism <em>ambassador</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2122786985291256109" target="_blank" rel="noopener">Canborsa <em>campaign</em></a>
       <a class="camp" href="https://x.com/AlexyzOne/status/2123519564134924580" target="_blank" rel="noopener">Outcome <em>campaign</em></a>
@@ -656,7 +708,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // Marquee
 // Marquee with live prices (CoinGecko), refreshed every minute
 const COINS = [['bitcoin','BTC'], ['ethereum','ETH'], ['solana','SOL']];
-const words = ['AI AGENTS','DEFI','CREATOR IN SECONDS','VIBECODING','AI TOOLS','ONCHAIN','WAGMI'];
+const words = ['AI AGENTS','LOUDFI CO-FOUNDER','DEFI','CREATOR IN SECONDS','VIBECODING','AI TOOLS','ONCHAIN','WAGMI'];
 const coinHtml = ([id, sym]) => `<span class="tk" data-coin="${id}">${sym} <em>…</em> <b></b></span>`;
 const items = words.flatMap((w, i) => i < COINS.length ? [coinHtml(COINS[i]), w] : [w])
   .map(x => x.startsWith('<') ? x : `<span>${x} <i>✦</i></span>`);
@@ -680,7 +732,7 @@ async function loadPrices(){
 loadPrices(); setInterval(loadPrices, 60000);
 
 // Typed text
-const phrases = ['testing new AI tools.', 'building AI creators.', 'writing about AI agents.', 'trading DeFi onchain.', 'vibecoding on GitHub.'];
+const phrases = ['testing new AI tools.', 'running creator campaigns at LoudFi.', 'building AI creators.', 'writing about AI agents.', 'trading DeFi onchain.', 'vibecoding on GitHub.'];
 const typed = document.getElementById('typed');
 let pi = 0, ci = 0, del = false;
 (function tick(){
@@ -783,7 +835,7 @@ document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDel
 const glow = document.getElementById('glow');
 addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
 // 3D tilt + glare for every card-like block (works for cards rendered later too)
-const TILT = '.card,.stat,.art,.vid,.svc>div,.steps li,.built .rc,.camp,.also';
+const TILT = '.card,.stat,.art,.vid,.svc>div,.steps li,.built .rc,.lfc,.camp,.also';
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let cur = null;
   const off = t => { t.classList.remove('tilting'); t.style.transform = ''; };
@@ -833,7 +885,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 // Click tracking (GoatCounter events): "<where it leads> (<where on the page>)"
-const DEST = [['creatorinseconds.com','cis-join'],['prism-builder.com','prism-join'],['2127042872402714983','cis-post'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
+const DEST = [['loudfi.org/brands','loudfi-brief'],['loudfi.org','loudfi-site'],['loud_fi','loudfi-x'],['creatorinseconds.com','cis-join'],['prism-builder.com','prism-join'],['2127042872402714983','cis-post'],['2082805017614897258','prism-guide'],['x.com','x'],['t.me','telegram'],['github.com','github'],['fomo.family','fomo']];
 document.addEventListener('click', e => {
   const el = e.target.closest('a, #copyRef');
   if (!el || !window.goatcounter || !window.goatcounter.count) return;
